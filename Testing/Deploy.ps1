@@ -1,6 +1,7 @@
 # NOTES: 
 # Before running the script check:
 # - v6.05.00 - Requires manual adjustments for script: 002, 003
+# Can be used on Configuration database but you need to check by yourself if all scritps are for that database or for DI
 
 #--------------------------------------
 # Script input

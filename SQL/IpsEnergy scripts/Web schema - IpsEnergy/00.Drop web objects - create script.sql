@@ -1,8 +1,27 @@
+ --Run this first to get the schema_id for the schema you want to drop objects from.  
+ 
+IF EXISTS (SELECT 1 FROM sys.schemas WHERE name = N'web')
+BEGIN
+    SELECT
+        name AS SchemaName,
+        schema_id AS SchemaID
+    FROM sys.schemas
+    WHERE name = N'web';
+END
+ELSE
+BEGIN
+    PRINT 'Schema [web] does not exist.';
+END
+
+--Then replace the schema_id in the next query with the schema_id you want to drop objects from.  
+--This will generate a list of DROP statements for all objects in that schema.  
+--You can then copy and paste those statements into a new query window and execute them to drop the objects.
+/*
 select distinct [type], [type_desc]
 from sys.objects
 where schema_id = 7
 order by [type]
- 
+ */
  
 SELECT
     CASE 

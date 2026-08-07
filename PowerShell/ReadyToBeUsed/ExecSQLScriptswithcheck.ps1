@@ -25,7 +25,7 @@
 
 param(
     [string]$ServerInstance = "RS-MATICD",
-    [string]$Database = "IpsEnergy193_AVO"
+    [string]$Database = "IpsSmartGridConfiguration_APM_clean"
 )
 
 #--------------------------------------

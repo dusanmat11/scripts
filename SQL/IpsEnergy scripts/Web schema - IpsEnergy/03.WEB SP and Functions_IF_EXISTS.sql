@@ -1,683 +1,683 @@
 /****** Object:  StoredProcedure [web].[WorkCenterVisibilityInsert]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[WorkCenterVisibilityInsert]
+DROP PROCEDURE IF EXISTS [web].[WorkCenterVisibilityInsert]
 GO
 /****** Object:  StoredProcedure [web].[WorkCenterLocationVisibilityInsert]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[WorkCenterLocationVisibilityInsert]
+DROP PROCEDURE IF EXISTS [web].[WorkCenterLocationVisibilityInsert]
 GO
 /****** Object:  StoredProcedure [web].[OHLDeletePole]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[OHLDeletePole]
+DROP PROCEDURE IF EXISTS [web].[OHLDeletePole]
 GO
 /****** Object:  StoredProcedure [web].[OHLAddPole]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[OHLAddPole]
+DROP PROCEDURE IF EXISTS [web].[OHLAddPole]
 GO
 /****** Object:  StoredProcedure [web].[LocationVisibilityInsert]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[LocationVisibilityInsert]
+DROP PROCEDURE IF EXISTS [web].[LocationVisibilityInsert]
 GO
 /****** Object:  StoredProcedure [web].[GetSystemHealthMonitorWater]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[GetSystemHealthMonitorWater]
+DROP PROCEDURE IF EXISTS [web].[GetSystemHealthMonitorWater]
 GO
 /****** Object:  StoredProcedure [web].[GetSystemHealthMonitor]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[GetSystemHealthMonitor]
+DROP PROCEDURE IF EXISTS [web].[GetSystemHealthMonitor]
 GO
 /****** Object:  StoredProcedure [web].[GetSystemHealthIndexWater]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[GetSystemHealthIndexWater]
+DROP PROCEDURE IF EXISTS [web].[GetSystemHealthIndexWater]
 GO
 /****** Object:  StoredProcedure [web].[GetSystemHealthIndex]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[GetSystemHealthIndex]
+DROP PROCEDURE IF EXISTS [web].[GetSystemHealthIndex]
 GO
 /****** Object:  StoredProcedure [web].[GetOfflineDataByLocation]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[GetOfflineDataByLocation]
+DROP PROCEDURE IF EXISTS [web].[GetOfflineDataByLocation]
 GO
 /****** Object:  StoredProcedure [web].[GetOfflineData]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[GetOfflineData]
+DROP PROCEDURE IF EXISTS [web].[GetOfflineData]
 GO
 /****** Object:  StoredProcedure [web].[GetActualCimModelSvgImage]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[GetActualCimModelSvgImage]
+DROP PROCEDURE IF EXISTS [web].[GetActualCimModelSvgImage]
 GO
 /****** Object:  StoredProcedure [web].[FDCExportLogInsert]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[FDCExportLogInsert]
+DROP PROCEDURE IF EXISTS [web].[FDCExportLogInsert]
 GO
 /****** Object:  StoredProcedure [web].[FDCExportLogDetailInsert]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[FDCExportLogDetailInsert]
+DROP PROCEDURE IF EXISTS [web].[FDCExportLogDetailInsert]
 GO
 /****** Object:  StoredProcedure [web].[FDCExportIPS]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[FDCExportIPS]
+DROP PROCEDURE IF EXISTS [web].[FDCExportIPS]
 GO
 /****** Object:  StoredProcedure [web].[DeleteAssetTypeFromAssetLibraryTree]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[DeleteAssetTypeFromAssetLibraryTree]
+DROP PROCEDURE IF EXISTS [web].[DeleteAssetTypeFromAssetLibraryTree]
 GO
 /****** Object:  StoredProcedure [web].[DeleteAssetTypeFromAssetExplorerTree]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[DeleteAssetTypeFromAssetExplorerTree]
+DROP PROCEDURE IF EXISTS [web].[DeleteAssetTypeFromAssetExplorerTree]
 GO
 /****** Object:  StoredProcedure [web].[CreateTempTables]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[CreateTempTables]
+DROP PROCEDURE IF EXISTS [web].[CreateTempTables]
 GO
 /****** Object:  StoredProcedure [web].[AssetGroupVisibilityInsert]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[AssetGroupVisibilityInsert]
+DROP PROCEDURE IF EXISTS [web].[AssetGroupVisibilityInsert]
 GO
 /****** Object:  StoredProcedure [web].[AdmATNodeMapReload]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[AdmATNodeMapReload]
+DROP PROCEDURE IF EXISTS [web].[AdmATNodeMapReload]
 GO
 /****** Object:  StoredProcedure [web].[AdmAssetTypeMapReload]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[AdmAssetTypeMapReload]
+DROP PROCEDURE IF EXISTS [web].[AdmAssetTypeMapReload]
 GO
 /****** Object:  StoredProcedure [web].[AdmAssetTypeMapAttachment]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP PROCEDURE [web].[AdmAssetTypeMapAttachment]
+DROP PROCEDURE IF EXISTS [web].[AdmAssetTypeMapAttachment]
 GO
 /****** Object:  View [web].[WorkOrderResourceView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[WorkOrderResourceView]
+DROP VIEW IF EXISTS [web].[WorkOrderResourceView]
 GO
 /****** Object:  View [web].[WorkFlowHistoryView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[WorkFlowHistoryView]
+DROP VIEW IF EXISTS [web].[WorkFlowHistoryView]
 GO
 /****** Object:  View [web].[ScnProjectsView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[ScnProjectsView]
+DROP VIEW IF EXISTS [web].[ScnProjectsView]
 GO
 /****** Object:  View [web].[ResourceItemsView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[ResourceItemsView]
+DROP VIEW IF EXISTS [web].[ResourceItemsView]
 GO
 /****** Object:  View [web].[ResourceChangesView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[ResourceChangesView]
+DROP VIEW IF EXISTS [web].[ResourceChangesView]
 GO
 /****** Object:  View [web].[RelaySetNomParamView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[RelaySetNomParamView]
+DROP VIEW IF EXISTS [web].[RelaySetNomParamView]
 GO
 /****** Object:  View [web].[NominalRelaySettingView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[NominalRelaySettingView]
+DROP VIEW IF EXISTS [web].[NominalRelaySettingView]
 GO
 /****** Object:  View [web].[MailView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[MailView]
+DROP VIEW IF EXISTS [web].[MailView]
 GO
 /****** Object:  View [web].[ActionResourceView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[ActionResourceView]
+DROP VIEW IF EXISTS [web].[ActionResourceView]
 GO
 /****** Object:  UserDefinedFunction [web].[RmiRviList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RmiRviList]
+DROP FUNCTION IF EXISTS [web].[RmiRviList]
 GO
 /****** Object:  UserDefinedFunction [web].[ResChangeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ResChangeList]
+DROP FUNCTION IF EXISTS [web].[ResChangeList]
 GO
 /****** Object:  UserDefinedFunction [web].[ReportObjectList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ReportObjectList]
+DROP FUNCTION IF EXISTS [web].[ReportObjectList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelParEnumList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelParEnumList]
+DROP FUNCTION IF EXISTS [web].[RelParEnumList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelParBlockList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelParBlockList]
+DROP FUNCTION IF EXISTS [web].[RelParBlockList]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlSpansListTVA]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlSpansListTVA]
+DROP FUNCTION IF EXISTS [web].[OhlSpansListTVA]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlSpansListEE]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlSpansListEE]
+DROP FUNCTION IF EXISTS [web].[OhlSpansListEE]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlSpansList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlSpansList]
+DROP FUNCTION IF EXISTS [web].[OhlSpansList]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlProtectionWiresList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlProtectionWiresList]
+DROP FUNCTION IF EXISTS [web].[OhlProtectionWiresList]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlPolesListTVA]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlPolesListTVA]
+DROP FUNCTION IF EXISTS [web].[OhlPolesListTVA]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlPolesListEE]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlPolesListEE]
+DROP FUNCTION IF EXISTS [web].[OhlPolesListEE]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlPolesList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlPolesList]
+DROP FUNCTION IF EXISTS [web].[OhlPolesList]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlPhasesList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlPhasesList]
+DROP FUNCTION IF EXISTS [web].[OhlPhasesList]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlLists2TVA]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlLists2TVA]
+DROP FUNCTION IF EXISTS [web].[OhlLists2TVA]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlLists2EE]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlLists2EE]
+DROP FUNCTION IF EXISTS [web].[OhlLists2EE]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlLists2]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlLists2]
+DROP FUNCTION IF EXISTS [web].[OhlLists2]
 GO
 /****** Object:  UserDefinedFunction [web].[MntTemplTaskList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntTemplTaskList]
+DROP FUNCTION IF EXISTS [web].[MntTemplTaskList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntTemplActRespList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntTemplActRespList]
+DROP FUNCTION IF EXISTS [web].[MntTemplActRespList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntPropGroupList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntPropGroupList]
+DROP FUNCTION IF EXISTS [web].[MntPropGroupList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntPropEnumListList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntPropEnumListList]
+DROP FUNCTION IF EXISTS [web].[MntPropEnumListList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntPropEnumList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntPropEnumList]
+DROP FUNCTION IF EXISTS [web].[MntPropEnumList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntPropEnumItemList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntPropEnumItemList]
+DROP FUNCTION IF EXISTS [web].[MntPropEnumItemList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntNameList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntNameList]
+DROP FUNCTION IF EXISTS [web].[MntNameList]
 GO
 /****** Object:  UserDefinedFunction [web].[GPSLocations]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[GPSLocations]
+DROP FUNCTION IF EXISTS [web].[GPSLocations]
 GO
 /****** Object:  UserDefinedFunction [web].[FormulaDefList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FormulaDefList]
+DROP FUNCTION IF EXISTS [web].[FormulaDefList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCRelayTypeVerificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCRelayTypeVerificationList]
+DROP FUNCTION IF EXISTS [web].[FDCRelayTypeVerificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCRelayParameterVerificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCRelayParameterVerificationList]
+DROP FUNCTION IF EXISTS [web].[FDCRelayParameterVerificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCRelayNominalVerificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCRelayNominalVerificationList]
+DROP FUNCTION IF EXISTS [web].[FDCRelayNominalVerificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCRelayDataVerificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCRelayDataVerificationList]
+DROP FUNCTION IF EXISTS [web].[FDCRelayDataVerificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCProgressMapList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCProgressMapList]
+DROP FUNCTION IF EXISTS [web].[FDCProgressMapList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCAttachmentVerificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCAttachmentVerificationList]
+DROP FUNCTION IF EXISTS [web].[FDCAttachmentVerificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCAssetTypeVerificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCAssetTypeVerificationList]
+DROP FUNCTION IF EXISTS [web].[FDCAssetTypeVerificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCAssetGridList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCAssetGridList]
+DROP FUNCTION IF EXISTS [web].[FDCAssetGridList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCAssetDataVerificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCAssetDataVerificationList]
+DROP FUNCTION IF EXISTS [web].[FDCAssetDataVerificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetGroupTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetGroupTypeList]
+DROP FUNCTION IF EXISTS [web].[AssetGroupTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[ActionMO]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ActionMO]
+DROP FUNCTION IF EXISTS [web].[ActionMO]
 GO
 /****** Object:  UserDefinedFunction [web].[ActionHasMO]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ActionHasMO]
+DROP FUNCTION IF EXISTS [web].[ActionHasMO]
 GO
 /****** Object:  UserDefinedFunction [web].[ActionHistoryList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ActionHistoryList]
+DROP FUNCTION IF EXISTS [web].[ActionHistoryList]
 GO
 /****** Object:  UserDefinedFunction [web].[LinkLocationsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[LinkLocationsList]
+DROP FUNCTION IF EXISTS [web].[LinkLocationsList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelaySettingRequestDependencyList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelaySettingRequestDependencyList]
+DROP FUNCTION IF EXISTS [web].[RelaySettingRequestDependencyList]
 GO
 /****** Object:  UserDefinedFunction [web].[FaultRecordList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FaultRecordList]
+DROP FUNCTION IF EXISTS [web].[FaultRecordList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelaySettingRequestList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelaySettingRequestList]
+DROP FUNCTION IF EXISTS [web].[RelaySettingRequestList]
 GO
 /****** Object:  UserDefinedFunction [web].[ExecuteGetLocationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ExecuteGetLocationList]
+DROP FUNCTION IF EXISTS [web].[ExecuteGetLocationList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelayTestingResultList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelayTestingResultList]
+DROP FUNCTION IF EXISTS [web].[RelayTestingResultList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelayAsmtList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelayAsmtList]
+DROP FUNCTION IF EXISTS [web].[RelayAsmtList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssignedAssetsLinearModelList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssignedAssetsLinearModelList]
+DROP FUNCTION IF EXISTS [web].[AssignedAssetsLinearModelList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetSearchList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetSearchList]
+DROP FUNCTION IF EXISTS [web].[AssetSearchList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetSearch]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetSearch]
+DROP FUNCTION IF EXISTS [web].[AssetSearch]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetWorkingList_3]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetWorkingList_3]
+DROP FUNCTION IF EXISTS [web].[AssetWorkingList_3]
 GO
 /****** Object:  UserDefinedFunction [web].[RepairsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RepairsList]
+DROP FUNCTION IF EXISTS [web].[RepairsList]
 GO
 /****** Object:  UserDefinedFunction [web].[PropertyDefinitionList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PropertyDefinitionList]
+DROP FUNCTION IF EXISTS [web].[PropertyDefinitionList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntPropDefList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntPropDefList]
+DROP FUNCTION IF EXISTS [web].[MntPropDefList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCRelayParameterValueVerificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCRelayParameterValueVerificationList]
+DROP FUNCTION IF EXISTS [web].[FDCRelayParameterValueVerificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[SafeLoadCalculationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[SafeLoadCalculationList]
+DROP FUNCTION IF EXISTS [web].[SafeLoadCalculationList]
 GO
 /****** Object:  UserDefinedFunction [web].[DisconnectorAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[DisconnectorAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[DisconnectorAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[DisconnectorAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[DisconnectorAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[DisconnectorAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[DiscardedAssetList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[DiscardedAssetList]
+DROP FUNCTION IF EXISTS [web].[DiscardedAssetList]
 GO
 /****** Object:  UserDefinedFunction [web].[ScnProjectsBySelectedLocationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ScnProjectsBySelectedLocationList]
+DROP FUNCTION IF EXISTS [web].[ScnProjectsBySelectedLocationList]
 GO
 /****** Object:  UserDefinedFunction [web].[ScnProjectStagesList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ScnProjectStagesList]
+DROP FUNCTION IF EXISTS [web].[ScnProjectStagesList]
 GO
 /****** Object:  UserDefinedFunction [web].[SheddingGroupFeedersList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[SheddingGroupFeedersList]
+DROP FUNCTION IF EXISTS [web].[SheddingGroupFeedersList]
 GO
 /****** Object:  UserDefinedFunction [web].[ShortGasNotificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ShortGasNotificationList]
+DROP FUNCTION IF EXISTS [web].[ShortGasNotificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[SurgerArresterAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[SurgerArresterAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[SurgerArresterAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[SystemChangeNotificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[SystemChangeNotificationList]
+DROP FUNCTION IF EXISTS [web].[SystemChangeNotificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[ScnWfTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ScnWfTypeList]
+DROP FUNCTION IF EXISTS [web].[ScnWfTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[TapChangerAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[TapChangerAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[TapChangerAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[TapChangerAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[TapChangerAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[TapChangerAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[TaskList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[TaskList]
+DROP FUNCTION IF EXISTS [web].[TaskList]
 GO
 /****** Object:  UserDefinedFunction [web].[VTObjectAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[VTObjectAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[VTObjectAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[VTObjectAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[VTObjectAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[VTObjectAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[DigitalItemList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[DigitalItemList]
+DROP FUNCTION IF EXISTS [web].[DigitalItemList]
 GO
 /****** Object:  UserDefinedFunction [web].[VTWindingObjectsListAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[VTWindingObjectsListAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[VTWindingObjectsListAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[CTObjectAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[CTObjectAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[CTObjectAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[TransformerDataAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[TransformerDataAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[TransformerDataAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[VTWindingObjectsListAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[VTWindingObjectsListAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[VTWindingObjectsListAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCRelayParameterErrorsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCRelayParameterErrorsList]
+DROP FUNCTION IF EXISTS [web].[FDCRelayParameterErrorsList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCRelayParametersList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCRelayParametersList]
+DROP FUNCTION IF EXISTS [web].[FDCRelayParametersList]
 GO
 /****** Object:  UserDefinedFunction [web].[MalfunctionFmeaList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MalfunctionFmeaList]
+DROP FUNCTION IF EXISTS [web].[MalfunctionFmeaList]
 GO
 /****** Object:  UserDefinedFunction [web].[CTObjectAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[CTObjectAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[CTObjectAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetNeedWorkingList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetNeedWorkingList]
+DROP FUNCTION IF EXISTS [web].[AssetNeedWorkingList]
 GO
 /****** Object:  UserDefinedFunction [web].[NotificationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[NotificationList]
+DROP FUNCTION IF EXISTS [web].[NotificationList]
 GO
 /****** Object:  UserDefinedFunction [web].[CTCoreObjectsListAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[CTCoreObjectsListAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[CTCoreObjectsListAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[CTCoreObjectsListAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[CTCoreObjectsListAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[CTCoreObjectsListAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelayParameterListTempList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelayParameterListTempList]
+DROP FUNCTION IF EXISTS [web].[RelayParameterListTempList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetNeedList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetNeedList]
+DROP FUNCTION IF EXISTS [web].[AssetNeedList]
 GO
 /****** Object:  UserDefinedFunction [web].[PlannedActionsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PlannedActionsList]
+DROP FUNCTION IF EXISTS [web].[PlannedActionsList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntTemplActionList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntTemplActionList]
+DROP FUNCTION IF EXISTS [web].[MntTemplActionList]
 GO
 /****** Object:  UserDefinedFunction [web].[PlansList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PlansList]
+DROP FUNCTION IF EXISTS [web].[PlansList]
 GO
 /****** Object:  UserDefinedFunction [web].[CTCoreObjectOrdinalNumberAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[CTCoreObjectOrdinalNumberAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[CTCoreObjectOrdinalNumberAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[PowerCableAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PowerCableAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[PowerCableAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[ConfigurationItemList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ConfigurationItemList]
+DROP FUNCTION IF EXISTS [web].[ConfigurationItemList]
 GO
 /****** Object:  UserDefinedFunction [web].[PowerCableAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PowerCableAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[PowerCableAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssignedAssetList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssignedAssetList]
+DROP FUNCTION IF EXISTS [web].[AssignedAssetList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetTypeExplorerList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetTypeExplorerList]
+DROP FUNCTION IF EXISTS [web].[AssetTypeExplorerList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntATNodeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntATNodeList]
+DROP FUNCTION IF EXISTS [web].[MntATNodeList]
 GO
 /****** Object:  UserDefinedFunction [web].[WorkOrderList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[WorkOrderList]
+DROP FUNCTION IF EXISTS [web].[WorkOrderList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetNeedWorkingList_3]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetNeedWorkingList_3]
+DROP FUNCTION IF EXISTS [web].[AssetNeedWorkingList_3]
 GO
 /****** Object:  View [web].[NewGUID]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[NewGUID]
+DROP VIEW IF EXISTS [web].[NewGUID]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetTypeWorkingCustomerList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetTypeWorkingCustomerList]
+DROP FUNCTION IF EXISTS [web].[AssetTypeWorkingCustomerList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetTypeWorkingList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetTypeWorkingList]
+DROP FUNCTION IF EXISTS [web].[AssetTypeWorkingList]
 GO
 /****** Object:  UserDefinedFunction [web].[SurgerArresterAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[SurgerArresterAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[SurgerArresterAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[TransformerDataAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[TransformerDataAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[TransformerDataAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntDeviceList]
+DROP FUNCTION IF EXISTS [web].[MntDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[UserHistoryNotificationsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[UserHistoryNotificationsList]
+DROP FUNCTION IF EXISTS [web].[UserHistoryNotificationsList]
 GO
 /****** Object:  UserDefinedFunction [web].[PowerTransformerAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PowerTransformerAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[PowerTransformerAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[PowerTransformerAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PowerTransformerAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[PowerTransformerAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[CBObjectAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[CBObjectAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[CBObjectAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[MalfunctionList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MalfunctionList]
+DROP FUNCTION IF EXISTS [web].[MalfunctionList]
 GO
 /****** Object:  UserDefinedFunction [web].[CBObjectAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[CBObjectAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[CBObjectAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[PowerTransformerWindingsListAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PowerTransformerWindingsListAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[PowerTransformerWindingsListAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[BushingAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[BushingAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[BushingAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[PowerTransformerWindingsListAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PowerTransformerWindingsListAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[PowerTransformerWindingsListAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetWorkingList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetWorkingList]
+DROP FUNCTION IF EXISTS [web].[AssetWorkingList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelayParameterComparisonList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelayParameterComparisonList]
+DROP FUNCTION IF EXISTS [web].[RelayParameterComparisonList]
 GO
 /****** Object:  UserDefinedFunction [web].[ProtectionOperationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ProtectionOperationList]
+DROP FUNCTION IF EXISTS [web].[ProtectionOperationList]
 GO
 /****** Object:  UserDefinedFunction [web].[UsrInvisibleObjectsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[UsrInvisibleObjectsList]
+DROP FUNCTION IF EXISTS [web].[UsrInvisibleObjectsList]
 GO
 /****** Object:  UserDefinedFunction [web].[UsrGroupsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[UsrGroupsList]
+DROP FUNCTION IF EXISTS [web].[UsrGroupsList]
 GO
 /****** Object:  UserDefinedFunction [web].[BushingAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[BushingAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[BushingAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[ProtectionRelayAssetList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ProtectionRelayAssetList]
+DROP FUNCTION IF EXISTS [web].[ProtectionRelayAssetList]
 GO
 /****** Object:  UserDefinedFunction [web].[CapeRelayParameterComparisonList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[CapeRelayParameterComparisonList]
+DROP FUNCTION IF EXISTS [web].[CapeRelayParameterComparisonList]
 GO
 /****** Object:  View [web].[TempIDView]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP VIEW [web].[TempIDView]
+DROP VIEW IF EXISTS [web].[TempIDView]
 GO
 /****** Object:  UserDefinedFunction [web].[WfConditionTransitionList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[WfConditionTransitionList]
+DROP FUNCTION IF EXISTS [web].[WfConditionTransitionList]
 GO
 /****** Object:  UserDefinedFunction [web].[OhlLists]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[OhlLists]
+DROP FUNCTION IF EXISTS [web].[OhlLists]
 GO
 /****** Object:  UserDefinedFunction [web].[RelayParameterList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelayParameterList]
+DROP FUNCTION IF EXISTS [web].[RelayParameterList]
 GO
 /****** Object:  UserDefinedFunction [web].[FormulaAssignList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FormulaAssignList]
+DROP FUNCTION IF EXISTS [web].[FormulaAssignList]
 GO
 /****** Object:  UserDefinedFunction [web].[RecloserAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RecloserAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[RecloserAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[RecloserAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RecloserAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[RecloserAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[FormulaList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FormulaList]
+DROP FUNCTION IF EXISTS [web].[FormulaList]
 GO
 /****** Object:  UserDefinedFunction [web].[LocationChangeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[LocationChangeList]
+DROP FUNCTION IF EXISTS [web].[LocationChangeList]
 GO
 /****** Object:  UserDefinedFunction [web].[FolderList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FolderList]
+DROP FUNCTION IF EXISTS [web].[FolderList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelaySetNomParamList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelaySetNomParamList]
+DROP FUNCTION IF EXISTS [web].[RelaySetNomParamList]
 GO
 /****** Object:  UserDefinedFunction [web].[LocationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[LocationList]
+DROP FUNCTION IF EXISTS [web].[LocationList]
 GO
 /****** Object:  UserDefinedFunction [web].[TowerAssetList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[TowerAssetList]
+DROP FUNCTION IF EXISTS [web].[TowerAssetList]
 GO
 /****** Object:  UserDefinedFunction [web].[TowerAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[TowerAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[TowerAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[LoadSheddingGroupList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[LoadSheddingGroupList]
+DROP FUNCTION IF EXISTS [web].[LoadSheddingGroupList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelaySettingList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelaySettingList]
+DROP FUNCTION IF EXISTS [web].[RelaySettingList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelResPatternList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelResPatternList]
+DROP FUNCTION IF EXISTS [web].[RelResPatternList]
 GO
 /****** Object:  UserDefinedFunction [web].[ATNodeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ATNodeList]
+DROP FUNCTION IF EXISTS [web].[ATNodeList]
 GO
 /****** Object:  UserDefinedFunction [web].[LinkedTowersAssetDeviceList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[LinkedTowersAssetDeviceList]
+DROP FUNCTION IF EXISTS [web].[LinkedTowersAssetDeviceList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelaySettingComparisonDeltaList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelaySettingComparisonDeltaList]
+DROP FUNCTION IF EXISTS [web].[RelaySettingComparisonDeltaList]
 GO
 /****** Object:  UserDefinedFunction [web].[LoadSheddingGroupFeederList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[LoadSheddingGroupFeederList]
+DROP FUNCTION IF EXISTS [web].[LoadSheddingGroupFeederList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntLocationTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntLocationTypeList]
+DROP FUNCTION IF EXISTS [web].[MntLocationTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelayParameterSetList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelayParameterSetList]
+DROP FUNCTION IF EXISTS [web].[RelayParameterSetList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelaySettingComparisonDeltaTempList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelaySettingComparisonDeltaTempList]
+DROP FUNCTION IF EXISTS [web].[RelaySettingComparisonDeltaTempList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelParValOrgList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelParValOrgList]
+DROP FUNCTION IF EXISTS [web].[RelParValOrgList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelParEnumItemList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelParEnumItemList]
+DROP FUNCTION IF EXISTS [web].[RelParEnumItemList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelSetCompRemList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelSetCompRemList]
+DROP FUNCTION IF EXISTS [web].[RelSetCompRemList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCGetLocationList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCGetLocationList]
+DROP FUNCTION IF EXISTS [web].[FDCGetLocationList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelayParameterPatternList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelayParameterPatternList]
+DROP FUNCTION IF EXISTS [web].[RelayParameterPatternList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelayTechnoList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelayTechnoList]
+DROP FUNCTION IF EXISTS [web].[RelayTechnoList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelaySettingHistoryList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelaySettingHistoryList]
+DROP FUNCTION IF EXISTS [web].[RelaySettingHistoryList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelaySettingTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelaySettingTypeList]
+DROP FUNCTION IF EXISTS [web].[RelaySettingTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelaySettingStatusList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelaySettingStatusList]
+DROP FUNCTION IF EXISTS [web].[RelaySettingStatusList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssignedNodesList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssignedNodesList]
+DROP FUNCTION IF EXISTS [web].[AssignedNodesList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntAssignedList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntAssignedList]
+DROP FUNCTION IF EXISTS [web].[MntAssignedList]
 GO
 /****** Object:  UserDefinedFunction [web].[LinkAssetTypesList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[LinkAssetTypesList]
+DROP FUNCTION IF EXISTS [web].[LinkAssetTypesList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetTypeList]
+DROP FUNCTION IF EXISTS [web].[AssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[FDCRelParModelMappingList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[FDCRelParModelMappingList]
+DROP FUNCTION IF EXISTS [web].[FDCRelParModelMappingList]
 GO
 /****** Object:  UserDefinedFunction [web].[RelParModelList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelParModelList]
+DROP FUNCTION IF EXISTS [web].[RelParModelList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssignedAssetsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssignedAssetsList]
+DROP FUNCTION IF EXISTS [web].[AssignedAssetsList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntTechnologyList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntTechnologyList]
+DROP FUNCTION IF EXISTS [web].[MntTechnologyList]
 GO
 /****** Object:  UserDefinedFunction [web].[LinkAssetsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[LinkAssetsList]
+DROP FUNCTION IF EXISTS [web].[LinkAssetsList]
 GO
 /****** Object:  UserDefinedFunction [web].[PowerSystemDataList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PowerSystemDataList]
+DROP FUNCTION IF EXISTS [web].[PowerSystemDataList]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetList]
+DROP FUNCTION IF EXISTS [web].[AssetList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntRefItemList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntRefItemList]
+DROP FUNCTION IF EXISTS [web].[MntRefItemList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntGroupTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntGroupTypeList]
+DROP FUNCTION IF EXISTS [web].[MntGroupTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntAssetTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntAssetTypeList]
+DROP FUNCTION IF EXISTS [web].[MntAssetTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntAssetTypeDescriptionList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntAssetTypeDescriptionList]
+DROP FUNCTION IF EXISTS [web].[MntAssetTypeDescriptionList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntFolderPathList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntFolderPathList]
+DROP FUNCTION IF EXISTS [web].[MntFolderPathList]
 GO
 /****** Object:  UserDefinedFunction [web].[PowerSystemDataAssetList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[PowerSystemDataAssetList]
+DROP FUNCTION IF EXISTS [web].[PowerSystemDataAssetList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntPsGropuDataDefList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntPsGropuDataDefList]
+DROP FUNCTION IF EXISTS [web].[MntPsGropuDataDefList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntTextList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntTextList]
+DROP FUNCTION IF EXISTS [web].[MntTextList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntFolderList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntFolderList]
+DROP FUNCTION IF EXISTS [web].[MntFolderList]
 GO
 /****** Object:  UserDefinedFunction [web].[MntPhysicalValueTypeList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MntPhysicalValueTypeList]
+DROP FUNCTION IF EXISTS [web].[MntPhysicalValueTypeList]
 GO
 /****** Object:  UserDefinedFunction [web].[zdelete_TestRotationAngle]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[zdelete_TestRotationAngle]
+DROP FUNCTION IF EXISTS [web].[zdelete_TestRotationAngle]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_LastGSRWfState_StatusDescription]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_LastGSRWfState_StatusDescription]
+DROP FUNCTION IF EXISTS [web].[uf_LastGSRWfState_StatusDescription]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_GetPropertyValue]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_GetPropertyValue]
+DROP FUNCTION IF EXISTS [web].[uf_GetPropertyValue]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_GetAssetTypeAttachmentFlag]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_GetAssetTypeAttachmentFlag]
+DROP FUNCTION IF EXISTS [web].[uf_GetAssetTypeAttachmentFlag]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_GetAssessmentValueText]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_GetAssessmentValueText]
+DROP FUNCTION IF EXISTS [web].[uf_GetAssessmentValueText]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_ATNodePathWeb]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_ATNodePathWeb]
+DROP FUNCTION IF EXISTS [web].[uf_ATNodePathWeb]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_ATNodeIDsPathWebByNodeId]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_ATNodeIDsPathWebByNodeId]
+DROP FUNCTION IF EXISTS [web].[uf_ATNodeIDsPathWebByNodeId]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_ATNodeIDsPathWeb]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_ATNodeIDsPathWeb]
+DROP FUNCTION IF EXISTS [web].[uf_ATNodeIDsPathWeb]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_AssetTypePathWeb]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_AssetTypePathWeb]
+DROP FUNCTION IF EXISTS [web].[uf_AssetTypePathWeb]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_AssetTypeIDsPathWeb]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_AssetTypeIDsPathWeb]
+DROP FUNCTION IF EXISTS [web].[uf_AssetTypeIDsPathWeb]
 GO
 /****** Object:  UserDefinedFunction [web].[uf_ActionLocationPath]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[uf_ActionLocationPath]
+DROP FUNCTION IF EXISTS [web].[uf_ActionLocationPath]
 GO
 /****** Object:  UserDefinedFunction [web].[RelayParametersComparisonList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[RelayParametersComparisonList]
+DROP FUNCTION IF EXISTS [web].[RelayParametersComparisonList]
 GO
 /****** Object:  UserDefinedFunction [web].[MobAppMOList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[MobAppMOList]
+DROP FUNCTION IF EXISTS [web].[MobAppMOList]
 GO
 /****** Object:  UserDefinedFunction [web].[ManufacturerList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ManufacturerList]
+DROP FUNCTION IF EXISTS [web].[ManufacturerList]
 GO
 /****** Object:  UserDefinedFunction [web].[LambertToGPS]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[LambertToGPS]
+DROP FUNCTION IF EXISTS [web].[LambertToGPS]
 GO
 /****** Object:  UserDefinedFunction [web].[GetUserLocationsList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[GetUserLocationsList]
+DROP FUNCTION IF EXISTS [web].[GetUserLocationsList]
 GO
 /****** Object:  UserDefinedFunction [web].[GetUserLocations]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[GetUserLocations]
+DROP FUNCTION IF EXISTS [web].[GetUserLocations]
 GO
 /****** Object:  UserDefinedFunction [web].[GetAverageHealthScoreWater]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[GetAverageHealthScoreWater]
+DROP FUNCTION IF EXISTS [web].[GetAverageHealthScoreWater]
 GO
 /****** Object:  UserDefinedFunction [web].[GetAverageHealthScore]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[GetAverageHealthScore]
+DROP FUNCTION IF EXISTS [web].[GetAverageHealthScore]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetTypeActionTemplates2]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetTypeActionTemplates2]
+DROP FUNCTION IF EXISTS [web].[AssetTypeActionTemplates2]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetTypeActionTemplates_test]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetTypeActionTemplates_test]
+DROP FUNCTION IF EXISTS [web].[AssetTypeActionTemplates_test]
 GO
 /****** Object:  UserDefinedFunction [web].[AssetTypeActionTemplates]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[AssetTypeActionTemplates]
+DROP FUNCTION IF EXISTS [web].[AssetTypeActionTemplates]
 GO
 /****** Object:  UserDefinedFunction [web].[ActionTemplatesList]    Script Date: 11/6/2025 10:04:21 AM ******/
-DROP FUNCTION [web].[ActionTemplatesList]
+DROP FUNCTION IF EXISTS [web].[ActionTemplatesList]
 GO
 /****** Object:  UserDefinedFunction [web].[ActionTemplatesList]    Script Date: 11/6/2025 10:04:21 AM ******/
 SET ANSI_NULLS ON

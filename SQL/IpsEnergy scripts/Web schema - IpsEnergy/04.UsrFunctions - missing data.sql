@@ -1,6 +1,5 @@
 
--- USE [IpsEnergySVK_Test]
--- GO
+
 
 INSERT [dbo].[UsrFunctions] ([FunctionID], [ShortName], [NameENU], [NameA], [NameB], [DescriptionENU], [DescriptionA], [DescriptionB], [Name], [Description], [IpsPackage]) VALUES (N'c32a902b-964c-e511-8118-00155d0a0c04', N'/WEB/Reports/GeneralReports', N'WEB General Reports are Visible', NULL, NULL, N'WEB General Reports are Visible in the View menu', NULL, NULL, N'WEB General Reports are Visible', N'WEB General Reports are Visible', NULL)
 GO
