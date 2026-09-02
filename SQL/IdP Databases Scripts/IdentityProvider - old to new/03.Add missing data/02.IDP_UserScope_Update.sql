@@ -57,3 +57,37 @@ BEGIN
 END
 ELSE
 PRINT 'ClientGrantType EXISTS!!!!!'
+
+IF NOT EXISTS (SELECT * FROM [dbo].ApiResources WHERE [Name]='authsrvapi')
+BEGIN
+INSERT INTO ApiResources
+(
+    [Description],
+    [DisplayName],
+    [Enabled],
+    [Name],
+    [Created],
+    [LastAccessed],
+    [NonEditable],
+    [Updated],
+    [AllowedAccessTokenSigningAlgorithms],
+    [ShowInDiscoveryDocument],
+    [RequireResourceIndicator]
+)
+VALUES
+(
+    'IPS Authorization Server API',
+    'IPS Authorization Server API',
+    1,
+    'authsrvapi',
+    '0001-01-01 00:00:00.0000000',
+    NULL,
+    0,
+    NULL,
+    NULL,
+    0,
+    0
+);
+END
+ELSE
+PRINT 'ApiResources EXISTS!!!!!'

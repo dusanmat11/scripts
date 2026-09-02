@@ -1,0 +1,5 @@
+APIs scopes - Analysis is missing 
+
+Web Apps scopes - Authorization server is missing
+
+Field for Integration interfaces ex. https, pi etc.....

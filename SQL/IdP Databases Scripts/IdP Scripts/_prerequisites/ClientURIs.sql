@@ -1,5 +1,3 @@
-USE [IpsIdentityProvider]
-GO
 
 DECLARE @client NVARCHAR(200)
 SET @client = 'sadmin'
