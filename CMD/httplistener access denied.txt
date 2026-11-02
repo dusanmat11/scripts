@@ -1,0 +1,14 @@
+HTTP URL reservation (urlacl)
+
+netsh http add urlacl url=http://+:5000/ user="DOMAIN\svc-account"
+
+
+
+Lets a non-admin account (for example, the service account) listen on a specific URL through HTTP.sys. Without it, the service fails to start with “Access is denied” when it tries to bind to the port.
+
+url: the URL the app listens on. It must match the app’s configured URL exactly, including the scheme (http/https), the port and the trailing /. + means any hostname.
+user: the account the service runs as (for example, DOMAIN\svc-account or NT SERVICE\ServiceName).
+Run it from an elevated (admin) prompt.
+Check it with: netsh http show urlacl url=http://+:5000/
+Remove it with: netsh http delete urlacl url=http://+:5000/
+For HTTPS, use https:// in the URL. A certificate must also be bound to the port with netsh http add sslcert.

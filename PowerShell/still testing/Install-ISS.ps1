@@ -1,3 +1,4 @@
+#Windows Server 2012/2016/2019
 Import-Module ServerManager
 
 Add-WindowsFeature Web-Server

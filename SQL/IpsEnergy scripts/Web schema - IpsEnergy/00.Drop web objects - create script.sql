@@ -16,12 +16,6 @@ END
 --Then replace the schema_id in the next query with the schema_id you want to drop objects from.  
 --This will generate a list of DROP statements for all objects in that schema.  
 --You can then copy and paste those statements into a new query window and execute them to drop the objects.
-/*
-select distinct [type], [type_desc]
-from sys.objects
-where schema_id = 7
-order by [type]
- */
  
 SELECT
     CASE 
