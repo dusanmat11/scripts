@@ -1,0 +1,6 @@
+﻿SAS test 2026-11-05 18:23:57
+PowerShell 5.1.26100.9711
+Test file: Databases/IpsEnergy/IpsMasterData - MDP/CapeTags_obsolete.sql
+Token (signature hidden): si=Delivery&spr=https&sv=2026-02-06&sr=c&sig=***
+Token has sig=: True   Token length: 93
+RESULT: Works! Status 200

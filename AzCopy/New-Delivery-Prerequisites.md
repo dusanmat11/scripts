@@ -1,32 +1,30 @@
-# New-Delivery.ps1 – Prerequisites
+# New-Delivery – Prerequisites
 
-Before running `New-Delivery.ps1` for the first time, check the items below.
+Check these before running `New-Delivery.ps1` for the first time.
 
-> The script uses the **Az.Storage** PowerShell module. It does **not** use AzCopy (AzCopy is a separate .exe tool, not needed here).
+> The scripts use the **Az.Storage** PowerShell module. They do **not** use AzCopy.
 
 ---
 
-## 1. PowerShell version
+## 1. PowerShell and Windows
 
 ```powershell
 $PSVersionTable.PSVersion
 ```
 
-- Windows PowerShell **5.1** or PowerShell **7+** both work.
-- The picker windows (`Out-GridView`) need **Windows**.
+- Windows PowerShell **5.1** or PowerShell **7+**.
+- **Windows** is needed (picker windows use `Out-GridView`).
+- **Microsoft Word** is needed for the release notes (`New-DeliveryNotes.ps1`).
 
 ---
 
 ## 2. Az.Storage module
 
-### Check if it's installed
+### Check
 
 ```powershell
-Get-Module -ListAvailable Az.Storage
+Get-Module -ListAvailable Az.Storage, Az.Accounts
 ```
-
-- A version is shown → installed, go to step 3.
-- Nothing is shown → install it.
 
 ### Install
 
@@ -34,115 +32,110 @@ Get-Module -ListAvailable Az.Storage
 Install-Module Az.Storage -Scope CurrentUser
 ```
 
-If asked about an untrusted repository (PSGallery), answer **Y** (Yes).
+If asked about an untrusted repository (PSGallery), answer **Y**.
 
-### Update (optional)
+### If you get "The following commands are already available ... use -AllowClobber"
+
+This means the old **AzureRM** module is installed. Install alongside it:
 
 ```powershell
-Update-Module Az.Storage
+Install-Module Az.Storage -Scope CurrentUser -AllowClobber
 ```
+
+AzureRM and Az can't be loaded in the same PowerShell window. Run the scripts in a fresh window and make sure your profile doesn't load AzureRM. (AzureRM is retired; remove it if nothing else on the PC uses it.)
 
 ---
 
-## 3. Az.Accounts module (login)
+## 3. Script execution policy
 
-Installed automatically together with Az.Storage. To check:
-
-```powershell
-Get-Module -ListAvailable Az.Accounts
-```
-
-If missing:
-
-```powershell
-Install-Module Az.Accounts -Scope CurrentUser
-```
-
----
-
-## 4. Script execution policy
-
-If PowerShell says *"running scripts is disabled on this system"*, check the policy:
-
-```powershell
-Get-ExecutionPolicy -Scope CurrentUser
-```
-
-If it's `Restricted` or `Undefined`, allow local scripts for your user only:
+If PowerShell says *"running scripts is disabled on this system"*:
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-If the script file was downloaded (e.g. from email or the browser), unblock it:
-
-```powershell
-Unblock-File .\New-Delivery.ps1
+Unblock-File .\New-Delivery.ps1, .\New-DeliveryNotes.ps1, .\Test-SasToken.ps1
 ```
 
 ---
 
-## 5. Azure login test
+## 4. Azure login
 
 ```powershell
 Connect-AzAccount
 Get-AzContext
 ```
 
-`Get-AzContext` should show your account and subscription.
+The scripts also open the login themselves if you're not signed in.
 
 ---
 
-## 6. Storage access
+## 5. Access
 
-Your Azure account needs these roles:
+### Your Azure account
 
-| Storage account           | Role needed                                   | Why                               |
-| ------------------------- | --------------------------------------------- | --------------------------------- |
-| `ipsshare`              | **Storage Blob Data Reader** (at least) | Read builds from `publish`      |
-| `ipscustomerdeliveries` | **Storage Blob Data Contributor**       | Copy files into client containers |
+| Storage account | Role | Scope | Why |
+| --- | --- | --- | --- |
+| `ipsshare` | **Storage Blob Data Reader** (at least) | storage account or `publish` | List the builds in `publish` |
+| `ipscustomerdeliveries` | **Storage Blob Data Contributor** | storage account | Write files into the client containers |
 
-Quick test (read-only, changes nothing):
+Check in the Azure portal: storage account → **Access control (IAM)** → **Check access** → **View my access**. Scope *"This resource"* on the storage account = all containers.
+
+> Roles like **Owner**, **Contributor** or **Reader** manage the storage account but don't give data access with your login. Storage Explorer may still work with those (it can use the account key), the scripts won't.
+
+### SAS token for `ipsshare/publish`
+
+The copy runs Azure to Azure, so Azure needs a read link to the source files. Ask IT for:
+
+| Setting | Value |
+| --- | --- |
+| Storage account | `ipsshare` |
+| Type | **Container SAS** (`sr=c`) for `publish` – direct (`sp=r`) or via a stored access policy (`si=...`) |
+| Permissions | **Read** only |
+| Protocol | HTTPS only |
+| Allowed IP addresses | **none** (the read comes from Azure's servers, not your PC) |
+| Expiry | a few months |
+
+The token is **not** stored anywhere. Keep it in the e-mail (or a password manager) and copy it to the clipboard when the script asks.
+
+*Alternative:* the **Storage Blob Delegator** role on `ipsshare` lets the script create its own short-lived links instead (would need a small script change back).
+
+### Test the token
 
 ```powershell
-$src  = New-AzStorageContext -StorageAccountName ipsshare -UseConnectedAccount
-$dest = New-AzStorageContext -StorageAccountName ipscustomerdeliveries -UseConnectedAccount
-
-Get-AzStorageBlob -Container publish -Context $src -MaxCount 5 | Select-Object Name
-Get-AzStorageContainer -Context $dest | Select-Object Name
+.\Test-SasToken.ps1
 ```
 
-- Both commands list something → access is fine.
-- An authorization / 403 error → the role is missing on that storage account. Ask whoever manages Azure access to add it.
-
-> Note: if Storage Explorer works with your login, access is most likely fine. Role changes in Azure can take a few minutes to apply.
+Copy the token (or full SAS URL), press Enter when asked. It reads one file's details (read-only) and writes the result to `SasTest.log` (signature hidden). **"Works!"** = ready to copy.
 
 ---
 
-## 7. Files in place
+## 6. Files in place
 
-Keep these in the same folder:
+In one folder:
 
-- `New-Delivery.ps1`
-- `apps.csv`
-- `clients.csv`
+- `New-Delivery.ps1`, `New-DeliveryNotes.ps1`, `Test-SasToken.ps1`
+- `apps.csv`, `clients.csv`
+- `ReleaseNotes-Template.docx`
+- the installation guide `.docx` (only one)
 
-CSV files must be saved as **CSV UTF-8** (because of the `®` character).
+Encoding:
+
+- CSV files: **CSV UTF-8**
+- `.ps1` files: **UTF-8 with BOM** (otherwise `®` becomes `Â®` in the document)
 
 ---
 
 ## Checklist
 
-- [ ] PowerShell 5.1 or 7+ on Windows
-- [ ] Az.Storage installed
-- [ ] Az.Accounts installed
+- [ ] Windows, PowerShell 5.1 or 7+, Word installed
+- [ ] Az.Storage and Az.Accounts installed
 - [ ] Scripts allowed to run
 - [ ] `Connect-AzAccount` works
-- [ ] Read access on `ipsshare`
-- [ ] Write access on `ipscustomerdeliveries`
-- [ ] Script and CSV files in the same folder, CSVs saved as UTF-8
+- [ ] Storage Blob Data Reader on `ipsshare`
+- [ ] Storage Blob Data Contributor on `ipscustomerdeliveries`
+- [ ] SAS token for `ipsshare/publish` – `Test-SasToken.ps1` says **Works!**
+- [ ] All files in one folder, CSVs UTF-8, scripts UTF-8 with BOM
 
-When all are ticked, start with a dry run:
+Then start with a dry run:
 
 ```powershell
 .\New-Delivery.ps1 -DryRun

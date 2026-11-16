@@ -1,5 +1,5 @@
-SET ipsdatabase=IpsEnergy193
-SET sqlinstance=ZOLSOL20
+SET ipsdatabase=databasename
+SET sqlinstance=databaseservername
 SET outputfile=.\Output.txt
 
 echo ******* %date% %time% 08 .\IpsEnergy_v1.93_Upgrade_v600.sql >>%outputfile%

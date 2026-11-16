@@ -1,25 +1,25 @@
-Application,SourcePath,Order,Group,Subfolder
-IpsEnergy Windows App,IPS®ENERGY,2,IPS®ENERGY,
-IpsSmartGridDI Windows App,IPS®SmartGridDI/IPS®SmartGridDI/_Release,2,IPS®SmartGridDI,
-IpsNMM Windows App,IPS®NMM,2,IPS®NMM,
-IdentityProvider,IPS®IAM/IPS Identity Provider,3,IPS®IAM,IPS®IdentityProvider
-SecurityAdmin,IPS®IAM/IPS Security Admin,3,IPS®IAM,IPS®SecurityAdmin
-AuthorizationServer,IPS®IAM/IPS Authorization Server,3,IPS®IAM,IPS®AuthorizationServer
-EAM WebApi,IPS®WebApi/IPS®EAM.WebApi/Builds,4,IPS®WebApis,IPS®EAM WebApi
-Lam WebApi,IPS®WebApi/IPS®LAM.WebApi/Builds,4,IPS®WebApis,IPS®LAM WebApi
-NIOM WebApi,IPS®WebApi/IPS®NIOM.WebApi/Builds,4,IPS®WebApis,IPS®NIOM WebApi
-NMM WebApi,IPS®WebApi/IPS®NMM.WebApi/Builds,4,IPS®WebApis,IPS®NMM WebApi
-OMS WebApi,IPS®WebApi/IPS®OMS.WebApi/Builds,4,IPS®WebApis,IPS®OMS WebApi
-DAS WebApi,IPS®WebApi/IPS®DAS.WebApi/Builds,4,IPS®WebApis,IPS®DAS WebApi
-Mri WebApi,IPS®MRIv2,4,IPS®WebApis,IPS®MRI WebApi
-Luna,IPS®Luna,5,IPS®Luna,
-AIP Client,IPS®AIP/AIPClient,6,IPS®AIP,IPS®AIP Client
-AIPApi,IPS®AIP/AIPWebAPI,6,IPS®AIP,IPS®AIP API
-MobApp,IPS®MobApp/WebClient,7,IPS®MobApp,IPS®MobApp
-MobApi/AggregatorApi,IPS®MobApp/IPS®AggregatorAPI,7,IPS®MobApp,IPS®AggregatorApi
-CortAPI,IPS®CORT/WebClient,8,IPS®Cort,
-Scheduler,IPS®Scheduler/Client,8,IPS®Scheduler,
-Publisher,IPS®Publisher/DotNet 10 Core,8,IPS®Publisher,
-LunaCimOms,IPS®Luna CimOms/Builds,8,IPS®CimOms,
-SGDI Web Client,IPS®SGDI-WEB,8,IPS®SGDI-WEB,
-IpsServiceDiscovery,IPS®ServiceDiscovery,8,IPS®ServiceDiscovery,
+Application,SourcePath,Order,Group,Subfolder,GuideSection,GuideSubsection
+IpsEnergy Windows App,IPS®ENERGY,2,IPS®ENERGY,,IPS®ENERGY Desktop Application,Upgrade of the Desktop Application
+IpsSmartGridDI Windows App,IPS®SmartGridDI/IPS®SmartGridDI/_Release,2,IPS®SmartGridDI,,,
+IpsNMM Windows App,IPS®NMM,2,IPS®NMM,,IPS®NMM Desktop Application,Update
+IdentityProvider,IPS®IAM/IPS Identity Provider,3,IPS®IAM,IPS®IdentityProvider,"IPS® Identity Provider, IPS® Security Admin and IPS® Authorization Server",Update
+SecurityAdmin,IPS®IAM/IPS Security Admin,3,IPS®IAM,IPS®SecurityAdmin,"IPS® Identity Provider, IPS® Security Admin and IPS® Authorization Server",Update
+AuthorizationServer,IPS®IAM/IPS Authorization Server,3,IPS®IAM,IPS®AuthorizationServer,"IPS® Identity Provider, IPS® Security Admin and IPS® Authorization Server",Update
+EAM WebApi,IPS®WebApi/IPS®EAM.WebApi/Builds,4,IPS®WebApis,IPS®EAM WebApi,Upgrade Procedure,Reinstall the Upgraded Components
+Lam WebApi,IPS®WebApi/IPS®LAM.WebApi/Builds,4,IPS®WebApis,IPS®LAM WebApi,Upgrade Procedure,Reinstall the Upgraded Components
+NIOM WebApi,IPS®WebApi/IPS®NIOM.WebApi/Builds,4,IPS®WebApis,IPS®NIOM WebApi,Upgrade Procedure,Reinstall the Upgraded Components
+NMM WebApi,IPS®WebApi/IPS®NMM.WebApi/Builds,4,IPS®WebApis,IPS®NMM WebApi,Upgrade Procedure,Reinstall the Upgraded Components
+OMS WebApi,IPS®WebApi/IPS®OMS.WebApi/Builds,4,IPS®WebApis,IPS®OMS WebApi,Upgrade Procedure,Reinstall the Upgraded Components
+DAS WebApi,IPS®WebApi/IPS®DAS.WebApi/Builds,4,IPS®WebApis,IPS®DAS WebApi,Upgrade Procedure,Reinstall the Upgraded Components
+Mri WebApi,IPS®MRIv2,4,IPS®WebApis,IPS®MRI WebApi,Upgrade Procedure,Reinstall the Upgraded Components
+Luna,IPS®Luna,5,IPS®Luna,,IPS®LUNA Web Client,Upgrade of IPS®LUNA
+AIP Client,IPS®AIP/AIPClient,6,IPS®AIP,IPS®AIP Client,IPS®AIP Client,Update
+AIPApi,IPS®AIP/AIPWebAPI,6,IPS®AIP,IPS®AIP API,IPS®AIP Web API,Update
+MobApp,IPS®MobApp/WebClient,7,IPS®MobApp,IPS®MobApp,IPS®MobApp Web Client,Update
+MobApi/AggregatorApi,IPS®MobApp/IPS®AggregatorAPI,7,IPS®MobApp,IPS®AggregatorApi,IPS®MobAPI,Update
+CortAPI,IPS®CORT/WebClient,8,IPS®Cort,,IPS®CORT Web API,Update
+Scheduler,IPS®Scheduler/Client,8,IPS®Scheduler,,IPS®Scheduler Web Client,Update
+Publisher,IPS®Publisher/DotNet 10 Core,8,IPS®Publisher,,IPS®Publisher,Update
+LunaCimOms,IPS®Luna CimOms/Builds,8,IPS®CimOms,,IPS®CIMOMS,Update of IPS®CIMOMS
+SGDI Web Client,IPS®SGDI-WEB,8,IPS®SGDI-WEB,,IPS®SmartGridDI Web Client,Update
+IpsServiceDiscovery,IPS®ServiceDiscovery,8,IPS®ServiceDiscovery,,IPS® Service Discovery,Update

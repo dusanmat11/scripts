@@ -1,0 +1,4 @@
+﻿"Client","Container","Application","Build","DeliveryFolder","Folder"
+"TestClient","01deliverytemplates","IdentityProvider","v10.1.0_2026_07_07","20261113_1st_Delivery","02. IPS®IAM/01. IPS®IdentityProvider"
+"TestClient","01deliverytemplates","SecurityAdmin","v10.1.0_2026_09_03","20261113_1st_Delivery","02. IPS®IAM/02. IPS®SecurityAdmin"
+"TestClient","01deliverytemplates","AuthorizationServer","v2.4.0_2025_04_22","20261113_1st_Delivery","02. IPS®IAM/03. IPS®AuthorizationServer"

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Create a client delivery: copy picked application builds from 'publish' (ipsshare)
   into a delivery folder in the client's container (ipscustomerdeliveries),
@@ -21,7 +21,7 @@
                    Group     = top folder, e.g. IPS®WebApis
                    Subfolder = folder inside the group (empty = no subfolder)
                    Apps inside a group are numbered in the order they appear in apps.csv.
-    clients.csv  Client,Container,Application  -> which apps each client can get
+    clients.csv  Client,Container  -> one line per client; every client can get every app in apps.csv
 
   Result example:
     <container>/20261102_7th_Delivery/02. IPS®IAM/01. IPS®SecurityAdmin/<Build>/<files>
@@ -31,8 +31,8 @@
   the script asks whether to start at 01 or 02.
 
   ACCESS: reading 'publish' and listing use your Azure login. The copy reads the source
-          files with a read-only SAS token for 'publish' (sp=r, sr=c), asked with hidden
-          input before copying. The token is only kept in memory, never saved.
+          files with a read-only SAS token for 'publish' (container SAS, read), taken from
+          the clipboard before copying. The token is only kept in memory, never saved.
 
   SAFETY: this script never deletes anything, never creates containers,
           never overwrites (files already in the client container are skipped).
@@ -49,7 +49,7 @@ param(
     [string]$DestStorageAccount = 'ipscustomerdeliveries',
     [int]$BuildsToShow          = 10,
     [switch]$DryRun,                # only show what would be copied
-    [securestring]$SourceSas        # optional: read SAS for 'publish' (sp=r, sr=c). If not given, you are asked (hidden input).
+    [securestring]$SourceSas        # optional: read SAS for 'publish' (sr=c, read). If not given, it is read from the clipboard.
 )
 
 $ErrorActionPreference = 'Stop'
@@ -85,7 +85,7 @@ function Get-Ordinal([int]$n) {
 
 # ---------- read setup files ----------
 $apps    = @(Read-CsvFile $AppsCsv    @('Application', 'SourcePath', 'Order', 'Group', 'Subfolder'))
-$clients = @(Read-CsvFile $ClientsCsv @('Client', 'Container', 'Application'))
+$clients = @(Read-CsvFile $ClientsCsv @('Client', 'Container'))
 
 $appLookup = @{}
 $row = 0
@@ -128,7 +128,7 @@ $destCtx = New-AzStorageContext -StorageAccountName $DestStorageAccount -UseConn
 # ---------- pick client ----------
 if (-not $Client) {
     $clientList = $clients | Group-Object Client | ForEach-Object {
-        [pscustomobject]@{ Client = $_.Name; Container = $_.Group[0].Container; Apps = $_.Count }
+        [pscustomobject]@{ Client = $_.Name; Container = $_.Group[0].Container }
     }
     $picked = $clientList | Out-GridView -Title 'Pick the client, then OK' -OutputMode Single
     if (-not $picked) { Write-Host 'Nothing picked, stopping.'; return }
@@ -142,8 +142,6 @@ $containers = @($clientRows.Container | Sort-Object -Unique)
 if ($containers.Count -ne 1) { throw "Client '$Client' has more than one container in clients.csv: $($containers -join ', ')" }
 $DestContainer = $containers[0]
 
-$unknown = @($clientRows | Where-Object { -not $appLookup.ContainsKey($_.Application) })
-if ($unknown) { throw "These apps are in clients.csv but not in apps.csv: $($unknown.Application -join ', ')" }
 
 # ---------- destination container must already exist (NEVER created here) ----------
 $destContainerObj = Get-AzStorageContainer -Name $DestContainer -Context $destCtx -ErrorAction SilentlyContinue
@@ -153,7 +151,8 @@ if (-not $destContainerObj) {
 
 # ---------- picker: apps, then a build per app ----------
 if (-not $VersionsCsv) {
-    $appChoices = $clientRows | ForEach-Object { $appLookup[$_.Application] } |
+    # Every client can get every app in apps.csv
+    $appChoices = $appLookup.Values |
         Sort-Object Order, Row |
         Select-Object Application, Group, Subfolder, SourcePath
 
@@ -195,8 +194,7 @@ $problems = @()
 $dupes = @($selection | Group-Object Application | Where-Object Count -gt 1)
 foreach ($d in $dupes) { $problems += "'$($d.Name)' is listed more than once." }
 foreach ($s in $selection) {
-    if (-not ($clientRows | Where-Object Application -eq $s.Application)) { $problems += "'$($s.Application)' is not set up for $Client in clients.csv." }
-    elseif (-not $appLookup.ContainsKey($s.Application))                  { $problems += "'$($s.Application)' is not in apps.csv." }
+    if (-not $appLookup.ContainsKey($s.Application)) { $problems += "'$($s.Application)' is not in apps.csv." }
 }
 if ($problems) {
     Write-Host "`nStopped, nothing was copied. Fix these first:" -ForegroundColor Red
@@ -340,11 +338,17 @@ $toCopy = @($plan | Where-Object Status -eq 'copy')
 if (-not $toCopy) { Write-Host "Nothing new to copy."; return }
 
 # ---------- read SAS for 'publish' (only kept in memory, never saved) ----------
-if (-not $SourceSas) {
-    $SourceSas = Read-Host "Paste the SAS token for '$StorageAccount/$SourceContainer' (hidden)" -AsSecureString
+if ($SourceSas) {
+    $sas = [System.Net.NetworkCredential]::new('', $SourceSas).Password
+} else {
+    # Read the token from the clipboard (pasting into a prompt can drop it when it has line breaks)
+    [void](Read-Host "Copy the SAS token (or the full SAS URL) for '$StorageAccount/$SourceContainer' to the clipboard, then press Enter here")
+    $sas = (Get-Clipboard) -join ''
 }
-$sas = [System.Net.NetworkCredential]::new('', $SourceSas).Password.Trim().TrimStart('?')
-if (-not $sas) { Write-Host "No SAS token given, stopping. Nothing copied." -ForegroundColor Red; return }
+$sas = $sas -replace '\s', ''                                            # remove line breaks and spaces from e-mails
+if ($sas -match '\?') { $sas = $sas.Substring($sas.IndexOf('?') + 1) }   # full URL -> keep only the token
+if (-not $sas) { Write-Host "No SAS token found on the clipboard, stopping. Nothing copied." -ForegroundColor Red; return }
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
 # Builds the full link to a file in publish, with the SAS on the end
 function Get-SourceUri([string]$BlobName) {
@@ -365,21 +369,43 @@ $answer = Read-Host "Copy $($toCopy.Count) file(s)? (y/n)"
 if ($answer -ne 'y') { Write-Host "Cancelled."; return }
 
 # ---------- copy (server side between the two accounts, nothing goes through your PC) ----------
+# Each file is written to the log right after it's done, so the log is there even if the run stops.
+# The first failed copy stops the run: the rest is not copied.
+$logFile = "CopyLog_{0}_{1}.csv" -f $Client, $stamp
+$failed  = $null
 $i = 0
 foreach ($item in $toCopy) {
     $i++
     Write-Host "[$i/$($toCopy.Count)] $($item.Destination)"
 
-    Start-AzStorageBlobCopy -AbsoluteUri (Get-SourceUri $item.Source) `
-                            -DestContainer $DestContainer -DestBlob $item.Destination `
-                            -DestContext $destCtx |
-        Get-AzStorageBlobCopyState -WaitForComplete | Out-Null
+    $result = 'Success'
+    try {
+        $state = Start-AzStorageBlobCopy -AbsoluteUri (Get-SourceUri $item.Source) `
+                                         -DestContainer $DestContainer -DestBlob $item.Destination `
+                                         -DestContext $destCtx |
+                 Get-AzStorageBlobCopyState -WaitForComplete
+        if ("$($state.Status)" -ne 'Success') {
+            $result = "$($state.Status) $($state.StatusDescription)".Trim()
+        }
+    } catch {
+        $result = "Error: $($_.Exception.Message)"
+    }
+
+    $item | Select-Object Application, Build, Source, Destination, @{ n = 'Result'; e = { $result } } |
+        Export-Csv $logFile -NoTypeInformation -Encoding UTF8 -Append
+
+    if ($result -ne 'Success') { $failed = $item; break }
 }
 
-# ---------- log of what was copied ----------
-$logFile = "CopyLog_{0}_{1}.csv" -f $Client, $stamp
-$toCopy | Select-Object Application, Build, Source, Destination |
-    Export-Csv $logFile -NoTypeInformation -Encoding UTF8
-Write-Host "Done. Log saved to $logFile"
+if ($failed) {
+    Write-Host "`nCopy FAILED for: $($failed.Destination)" -ForegroundColor Red
+    Write-Host "Reason: $result" -ForegroundColor Red
+    Write-Host "Stopped after $($i - 1) of $($toCopy.Count) file(s) copied. Log saved to $logFile" -ForegroundColor Red
+    Write-Host "A broken file may now be in '$DestContainer' at that path. A rerun would skip it as 'already there'," -ForegroundColor Yellow
+    Write-Host "so delete that one file by hand (Storage Explorer) before you run the delivery again." -ForegroundColor Yellow
+    return
+}
+
+Write-Host "Done. All $($toCopy.Count) file(s) copied. Log saved to $logFile"
 
 Invoke-ReleaseNotes $picksFile

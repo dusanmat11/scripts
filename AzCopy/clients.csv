@@ -1,25 +1,29 @@
-Client,Container,Application
-TestClient,01deliverytemplates,IpsEnergy Windows App
-TestClient,01deliverytemplates,IpsSmartGridDI Windows App
-TestClient,01deliverytemplates,IpsNMM Windows App
-TestClient,01deliverytemplates,IdentityProvider
-TestClient,01deliverytemplates,SecurityAdmin
-TestClient,01deliverytemplates,AuthorizationServer
-TestClient,01deliverytemplates,EAM WebApi
-TestClient,01deliverytemplates,Lam WebApi
-TestClient,01deliverytemplates,NIOM WebApi
-TestClient,01deliverytemplates,NMM WebApi
-TestClient,01deliverytemplates,OMS WebApi
-TestClient,01deliverytemplates,DAS WebApi
-TestClient,01deliverytemplates,Mri WebApi
-TestClient,01deliverytemplates,Luna
-TestClient,01deliverytemplates,AIP Client
-TestClient,01deliverytemplates,AIPApi
-TestClient,01deliverytemplates,MobApp
-TestClient,01deliverytemplates,MobApi/AggregatorApi
-TestClient,01deliverytemplates,CortAPI
-TestClient,01deliverytemplates,Scheduler
-TestClient,01deliverytemplates,Publisher
-TestClient,01deliverytemplates,LunaCimOms
-TestClient,01deliverytemplates,SGDI Web Client
-TestClient,01deliverytemplates,IpsServiceDiscovery
+Client,Container
+TestClient,01deliverytemplates
+AEP,aep
+ARAMCO,aramco
+AusNet,ausnet
+AVO,avo
+DEER,deer
+DEO,deo
+DEWA,dewa
+ElectraNet,electranet
+EMS,ems
+ENEXIS,enexis
+ENTERGY,entergy
+EQL,eql
+ESBI,esbi
+GSE,gse
+JDECO,jdeco
+Landsnet,landsnet
+LEW,lew
+ONS,ons
+PowerLink,powerlink
+SASK,sask
+SAUDISEC,saudisec
+SSER,sser
+STEDIN,stedin
+SVK,svk
+TNB,tnb
+TAQA,transco
+VATTENFALL,vattenfall
