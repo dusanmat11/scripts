@@ -12,6 +12,10 @@
 #
 #   (Optional) Override them from the command line:
 #   .\Invoke-DbUpdateScripts.ps1 -ServerInstance "SERVER\INSTANCE" -Database "IpsSmartGridConfiguration"
+#
+#   (Optional) Use a SQL login instead of your Windows account.
+#   The password is asked for when the script starts and is never saved:
+#   .\Invoke-DbUpdateScripts.ps1 -Username "sql_login_name"
 
 #--------------------------------------
 # Script input - update before running
@@ -20,6 +24,9 @@
 param(
     [string]$ServerInstance = "RS-MATICD",
     [string]$Database = "IpsEnergy193_AVO",
+
+    # SQL login name. Leave empty to use Windows authentication.
+    [string]$Username = "",
 
     # Use when the SQL scripts contain $(...) text that is not a sqlcmd variable
     [switch]$DisableVariables
@@ -35,7 +42,11 @@ $SCRIPT_DIR = Split-Path -Parent $SCRIPT_PATH
 $CONFIG = @{
     ServerInstance= $ServerInstance
     Database = $Database
+    Authentication = $(if ($Username) { "SQL login ($Username)" } else { "Windows ($env:USERDOMAIN\$env:USERNAME)" })
 }
+
+# SQL login credential (filled in at startup when -Username is given)
+$SqlCredential = $null
 
 # Processed scripts are tracked per server + database
 $targetName = ("{0}_{1}" -f $ServerInstance, $Database) -replace '[\\/:*?"<>|]', '_'
@@ -80,8 +91,17 @@ function Test-SqlConnection {
     try {
         Write-Log "Test SQL connection for Server: '$serverInstance', Database: '$database'" "INFO"
 
-        $connectionString = "Server=$serverInstance;Database=$database;Integrated Security=True"
-        $connection = New-Object System.Data.SqlClient.SqlConnection($connectionString)
+        if ($SqlCredential) {
+            # SQL login: password goes in as a SecureString, not in the connection string
+            $connectionString = "Server=$serverInstance;Database=$database"
+            $password = $SqlCredential.Password.Copy()
+            $password.MakeReadOnly()
+            $sqlCred = New-Object System.Data.SqlClient.SqlCredential($SqlCredential.UserName, $password)
+            $connection = New-Object System.Data.SqlClient.SqlConnection($connectionString, $sqlCred)
+        } else {
+            $connectionString = "Server=$serverInstance;Database=$database;Integrated Security=True"
+            $connection = New-Object System.Data.SqlClient.SqlConnection($connectionString)
+        }
         $connection.Open()
         $connection.Close()
         $connection.Dispose()
@@ -124,6 +144,17 @@ function ExecuteSqlScript {
         }
         if ($DisableVariables) { $sqlParams.DisableVariables = $true }
 
+        # SQL login instead of Windows authentication
+        if ($SqlCredential) {
+            if ((Get-Command Invoke-Sqlcmd).Parameters.ContainsKey('Credential')) {
+                $sqlParams.Credential = $SqlCredential
+            } else {
+                # older module (SQLPS) only takes username/password
+                $sqlParams.Username = $SqlCredential.UserName
+                $sqlParams.Password = $SqlCredential.GetNetworkCredential().Password
+            }
+        }
+
         Invoke-Sqlcmd @sqlParams
 
         $endTime = Get-Date
@@ -161,16 +192,19 @@ function ExecuteSqlScript {
 $scriptStartTime = Get-Date
 
 try {
-    # check administrator privileges
-    if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
-        Write-Host "[ERROR] Please run this script as an Administrator." -ForegroundColor Red
-        exit 1
-    }
-
     # check that Invoke-Sqlcmd is available (SqlServer module)
     if (-not (Get-Command Invoke-Sqlcmd -ErrorAction SilentlyContinue)) {
         Write-Host "[ERROR] Invoke-Sqlcmd not found. Install the SqlServer module: Install-Module SqlServer" -ForegroundColor Red
         exit 1
+    }
+
+    # SQL login: ask for the password (kept in memory only)
+    if ($Username) {
+        $SqlCredential = Get-Credential -UserName $Username -Message "Password for SQL login '$Username' on $ServerInstance"
+        if (-not $SqlCredential) {
+            Write-Host "[ERROR] No password entered. Exiting." -ForegroundColor Red
+            exit 1
+        }
     }
 
     # create local files if not exists
