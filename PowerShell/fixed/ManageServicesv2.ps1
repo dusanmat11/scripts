@@ -1,3 +1,9 @@
+# Starting, stopping and changing services needs Administrator rights
+if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
+    Write-Host "[ERROR] Please run this script as an Administrator." -ForegroundColor Red
+    exit 1
+}
+
 # Define the patterns to match service names
 $patterns = @("*WebApiService*", "*WebApi193Service*")
 
@@ -178,6 +184,8 @@ function Check-ServiceStatus {
     )
     if (-not $services) { return }
 
+    # must exist before [ref] can be used on it below
+    $limit = 0
     do {
         $answer = Read-Host "Enter the number of services to display (type 'all' or press Enter for all)"
         if ([string]::IsNullOrWhiteSpace($answer) -or $answer.ToLower() -eq 'all') {
@@ -273,10 +281,11 @@ function Change-StartupType {
     $startupChoice = Read-Host "Enter your choice (1-4)"
 
     $startupConfig = switch ($startupChoice) {
-        "1" { @{Type = "Automatic"; StartMode = "Automatic"; Delayed = $false} }
-        "2" { @{Type = "Automatic (Delayed Start)"; StartMode = "Automatic"; Delayed = $true} }
-        "3" { @{Type = "Manual"; StartMode = "Manual"; Delayed = $false} }
-        "4" { @{Type = "Disabled"; StartMode = "Disabled"; Delayed = $false} }
+        # ScStart = value for "sc.exe config <name> start= <value>"
+        "1" { @{Type = "Automatic"; ScStart = "auto"} }
+        "2" { @{Type = "Automatic (Delayed Start)"; ScStart = "delayed-auto"} }
+        "3" { @{Type = "Manual"; ScStart = "demand"} }
+        "4" { @{Type = "Disabled"; ScStart = "disabled"} }
         default {
             Write-Warning "Invalid choice. Operation cancelled."
             return
@@ -291,21 +300,33 @@ function Change-StartupType {
 
     foreach ($svc in $selectedServices) {
         Write-Host "Setting startup type of service '$($svc.Name)' to $($startupConfig.Type)..." -ForegroundColor Cyan
-        try {
-            Set-Service -Name $svc.Name -StartupType $startupConfig.StartMode -ErrorAction Stop
-            $regPath = "HKLM:\SYSTEM\CurrentControlSet\Services\$($svc.Name)"
-            if ($startupConfig.StartMode -eq "Automatic") {
-                Set-ItemProperty -Path $regPath -Name DelayedAutostart -Value ([int]$startupConfig.Delayed) -ErrorAction Stop
-            } else {
-                if (Get-ItemProperty -Path $regPath -Name DelayedAutostart -ErrorAction SilentlyContinue) {
-                    Remove-ItemProperty -Path $regPath -Name DelayedAutostart -ErrorAction SilentlyContinue
-                }
-            }
+        # sc.exe tells the Service Control Manager directly, so the change (incl. delayed start)
+        # applies right away. Note: "sc" alone is the Set-Content alias in PowerShell, so use sc.exe
+        $scOutput = & sc.exe config "$($svc.Name)" start= $startupConfig.ScStart 2>&1
+        if ($LASTEXITCODE -eq 0) {
             Write-Host "Startup type set successfully." -ForegroundColor Green
-        } catch {
-            Write-Warning "Failed to set startup type for service '$($svc.Name)': $_"
+        } else {
+            Write-Warning "Failed to set startup type for service '$($svc.Name)': $($scOutput -join ' ')"
         }
     }
+}
+
+function Confirm-Action {
+    param (
+        [Parameter(Mandatory=$true)]
+        [array]$services,
+        [string]$action
+    )
+    Write-Host "`nThis will $action these service(s):" -ForegroundColor Yellow
+    foreach ($svc in $services) {
+        Write-Host "  - $($svc.'Service Name') (currently $($svc.Status))"
+    }
+    $confirm = Read-Host "Continue? (Y/N)"
+    if ($confirm.ToUpper() -ne 'Y') {
+        Write-Host "Operation cancelled." -ForegroundColor Yellow
+        return $false
+    }
+    return $true
 }
 
 function Show-Menu {
@@ -333,11 +354,11 @@ function Show-Menu {
             }
             "2" {
                 $details = List-Services -ShowOutput:$false
-                if ($details) { Start-Services -services $details }
+                if ($details -and (Confirm-Action -services $details -action "START")) { Start-Services -services $details }
             }
             "3" {
                 $details = List-Services -ShowOutput:$false
-                if ($details) { Stop-Services -services $details }
+                if ($details -and (Confirm-Action -services $details -action "STOP")) { Stop-Services -services $details }
             }
             "4" {
                 $details = List-Services -ShowOutput:$false
