@@ -1,5 +1,0 @@
-﻿"Application","Build","Source","Destination","Result"
-"IdentityProvider","v10.1.0_2026_07_07","IPS®IAM/IPS Identity Provider/v10.1.0_2026_07_07/Ips®IdentityProvider.zip","20261113_1st_Delivery/02. IPS®IAM/01. IPS®IdentityProvider/v10.1.0_2026_07_07/Ips®IdentityProvider.zip","Success"
-"SecurityAdmin","v10.1.0_2026_09_03","IPS®IAM/IPS Security Admin/v10.1.0_2026_09_03/IPS®SecurityAdmin.zip","20261113_1st_Delivery/02. IPS®IAM/02. IPS®SecurityAdmin/v10.1.0_2026_09_03/IPS®SecurityAdmin.zip","Success"
-"SecurityAdmin","v10.1.0_2026_09_03","IPS®IAM/IPS Security Admin/v10.1.0_2026_09_03/Settings_email.sql","20261113_1st_Delivery/02. IPS®IAM/02. IPS®SecurityAdmin/v10.1.0_2026_09_03/Settings_email.sql","Success"
-"AuthorizationServer","v2.4.0_2025_04_22","IPS®IAM/IPS Authorization Server/v2.4.0_2025_04_22/Ips®AuthorizationServer.zip","20261113_1st_Delivery/02. IPS®IAM/03. IPS®AuthorizationServer/v2.4.0_2025_04_22/Ips®AuthorizationServer.zip","Success"

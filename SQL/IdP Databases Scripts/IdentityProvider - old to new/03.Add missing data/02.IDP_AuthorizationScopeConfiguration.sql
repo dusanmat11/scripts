@@ -30,7 +30,7 @@ END
 ELSE
 PRINT 'ApiScope EXISTS!!!!!'
 
-IF NOT EXISTS (SELECT * FROM [dbo].[ClientScopes] WHERE [Scope]='authsrvapi')
+IF NOT EXISTS (SELECT * FROM [dbo].[ClientScopes] WHERE [Scope]='authsrvapi' and ClientId = 1)
 BEGIN
 	INSERT INTO [dbo].[ClientScopes]
 		(
