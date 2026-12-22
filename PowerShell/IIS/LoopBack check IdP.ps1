@@ -1,15 +1,21 @@
+# Sets DisableLoopbackCheck to 1 (needed when the IdP is opened on the server itself). Run as Administrator.
 $registryPath = 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa'
 $propertyName = 'DisableLoopbackCheck'
 $propertyValue = 1
 
-# Check if the property already exists
+$current = (Get-ItemProperty -Path $registryPath -Name $propertyName -ErrorAction SilentlyContinue).$propertyName
+
+if ($current -eq $propertyValue) {
+    Write-Output "Registry value '$propertyName' is already $propertyValue. Nothing to do."
+    return
+}
+
+$currentText = if ($null -eq $current) { 'does not exist' } else { "is $current" }
+Write-Output "Registry value '$propertyName' $currentText. Setting it to $propertyValue..."
 try {
-    $existing = Get-ItemProperty -Path $registryPath -Name $propertyName -ErrorAction Stop
-    Write-Output "Registry value '$propertyName' already exists. Current value: $($existing.$propertyName)"
+    New-ItemProperty -Path $registryPath -Name $propertyName -Value $propertyValue -PropertyType DWord -Force -ErrorAction Stop | Out-Null
+    Write-Output "Registry value '$propertyName' set to $propertyValue."
 }
 catch {
-    # Property does not exist, create it
-    Write-Output "Registry value '$propertyName' does not exist. Creating it..."
-    New-ItemProperty -Path $registryPath -Name $propertyName -Value $propertyValue -PropertyType DWord -Force | Out-Null
-    Write-Output "Registry value '$propertyName' created with value $propertyValue."
+    Write-Warning "Could not set '$propertyName': $($_.Exception.Message) Run this script as Administrator."
 }

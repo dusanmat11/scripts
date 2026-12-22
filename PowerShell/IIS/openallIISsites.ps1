@@ -9,7 +9,7 @@ $StartedSites = Get-Website | Where-Object { $_.state -eq "Started" }
 # Collect all URLs
 $Urls = @()
 foreach ($Site in $StartedSites) {
-    $Bindings = Get-WebBinding -Name $Site.Name
+    $Bindings = Get-WebBinding -Name $Site.Name | Where-Object { $_.protocol -in "http", "https" }
     foreach ($Binding in $Bindings) {
         $Protocol = $Binding.protocol
         $Parts    = $Binding.bindingInformation -split ':'
@@ -29,7 +29,7 @@ foreach ($Site in $StartedSites) {
 }
 
 # Remove duplicates
-$Urls = $Urls | Sort-Object -Unique
+$Urls = @($Urls | Sort-Object -Unique)   # @() keeps it a list when there is only one
 
 # Open all URLs with progress
 $TotalUrls = $Urls.Count

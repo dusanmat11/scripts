@@ -5,12 +5,14 @@
 .DESCRIPTION
     Provides functions to view, back up, and update SSL certificate
     bindings for configured hostnames using netsh. Certificate changes
-    are logged, and bindings are updated based on predefined certificate
-    thumbprints.
+    are logged, and bindings are updated to the thumbprint you pass.
 
 .NOTES
     - Run as Administrator.
-    - Update certificate thumbprints before use if certificates change.
+    - This file only defines functions. Load it first, then call them:
+        . .\changeServicesThumb.ps1
+        Change-SSLCERT -hostname ips-energy -thumbprint <40 characters>
+    - changeServicesWebApiThumb.ps1 does the same with a menu, checks and rollback.
 #>
 
 function Save-SSLCERT ($ver) {
@@ -53,7 +55,11 @@ function Change-SSLCERT {
     param(
         [parameter(position=0,mandatory=$true)]
         [ValidateSet('ips-energy','ips-cloud')]
-        [string] $hostname
+        [string] $hostname,
+        [parameter(position=1,mandatory=$true)]
+        [ValidateScript({ if (Test-Path "Cert:\LocalMachine\My\$_") { $true } else { throw "Certificate $_ not found in Local Computer\Personal." } })]
+        [ValidatePattern("^[0-9a-fA-F]{40}$")]
+        [string] $thumbprint
     ) 
 $logfile = "C:\ProgramData\IPS GmbH\logs\SSLCERT.log"
 $kada = Get-Date
@@ -64,7 +70,6 @@ if (!(Test-Path $logfile -PathType leaf))
 }      
 $usedssl = netsh http show sslcert | findstr $hostname 
     if ($hostname -ne $null -and $hostname.Contains('ips-energy')){
-    $thumbprint = "cc54d149205866eb0816a375b774de11d756a5cd"
     $stampaj = "$kada $hostname"
     Add-Content  $logfile $stampaj
             foreach ($ssl in $usedssl) {
@@ -75,8 +80,6 @@ $usedssl = netsh http show sslcert | findstr $hostname
                         if ($port -ne 443){
                         $brisem = "Delete:" + $fqdn + ":" + $port
                         $hostport =  $fqdn + ":" + $port
-                        $thumbprint = "cc54d149205866eb0816a375b774de11d756a5cd"
-                        $appid 
                         Add-Content $logfile $brisem
                         Write-Host Brisem: netsh http delete sslcert hostnameport=$fqdn":"$port
                         Invoke-Expression "netsh http delete sslcert hostnameport=$hostport"
@@ -88,7 +91,6 @@ $usedssl = netsh http show sslcert | findstr $hostname
                   }
             }
     }elseif ($hostname -ne $null -and $hostname.Contains('ips-cloud')){
-    $thumbprint = "b083914619ffc31141b419dac4a60ec369e3a170"
     $stampaj = "$kada $hostname"
     Add-Content  $logfile $stampaj
             foreach ($ssl in $usedssl) {

@@ -1,86 +1,67 @@
-$CSRlist = Get-Content C:\temp\csrlist.txt
+<#
+.SYNOPSIS
+    Creates a CSR for each hostname in a list, for one company.
 
-foreach ($CSR in $CSRlist) {
-    Write-Host "Creating CertificateRequest (CSR) for $CertName `r "
+.DESCRIPTION
+    Each CSR gets the hostname as CN and as the DNS SAN.
+    An existing .csr with the same name is overwritten.
 
-    Invoke-Command -ScriptBlock {
-        $CertName = $CSR
-        $CSRPath = "C:\install\CSR\202310_CSR\$($CertName).csr"
-        $INFPath = "c:\temp\$($CertName).inf"
-        $Signature = '$Windows NT$'
+.EXAMPLE
+    & ".\Create CSRs for signing - oldway.ps1" -Company DEER
+    & ".\Create CSRs for signing - oldway.ps1" -Company DEO -CSRFolder "C:\temp\CSR_2027"
 
-        $AlternativeNames = "$CSR"  # Add your desired Alternative Names here
+.NOTES
+    - Run as Administrator.
+    - Each CSR creates a pending request in certlm.msc > Certificate
+      Enrollment Requests until the signed certificate is imported.
+#>
+param(
+    # DEER = Distributie Energie Electrica Romania, DEO = Distributie Energie Oltenia
+    [Parameter(Mandatory)][ValidateSet('DEER', 'DEO')][string]$Company,
 
-        $INF = @"
-[Version]
-Signature="$Signature"
+    [string]$ListPath  = "C:\temp\csrlist.txt",   # hostnames, one per line
+    [string]$CSRFolder = "C:\temp\CSR",           # where the .csr files are saved
+    [string]$INFFolder = "C:\temp"                # where the .inf files are saved
+)
 
-[NewRequest]
-Subject = "CN=$CertName, OU=DICT, O=Distributie Energie Electrica Romania, L=Cluj-Napoca, S=Cluj, C=RO"
-KeySpec = 1
-KeyLength = 2048
-Exportable = TRUE
-MachineKeySet = TRUE
-SMIME = False
-PrivateKeyArchive = FALSE
-UserProtected = FALSE
-UseExistingKeySet = FALSE
-ProviderName = "Microsoft RSA SChannel Cryptographic Provider"
-ProviderType = 12
-RequestType = PKCS10
-KeyUsage = 0xa0
-
-[EnhancedKeyUsageExtension]
-OID=1.3.6.1.5.5.7.3.1
-
-[Extensions]
-2.5.29.17 = "{text}"
-_continue_ = "DNS=$($AlternativeNames -join ', DNS=')"
-"@
-
-        Write-Host "Certificate Request is being generated `r "
-        $INF | Out-File -FilePath $INFPath -Force
-        certreq -new $INFPath $CSRPath
-    }
-
-    Write-Output "Certificate Request has been generated"
+# Subject without the CN part. Add a line here (and to ValidateSet above) for another company.
+$Subjects = @{
+    DEER = "OU=DICT, O=Distributie Energie Electrica Romania, L=Cluj-Napoca, S=Cluj, C=RO"
+    DEO  = "OU=IT, O=Distributie Energie Oltenia S.A., L=Craiova, S=Craiova, C=RO"
 }
- 
 
-#New version
+if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
+    Write-Host "[ERROR] Please run this script as an Administrator." -ForegroundColor Red
+    exit 1
+}
 
-
-# -----------------------------
-# Settings - update before running
-# -----------------------------
-$ListPath  = "C:\temp\csrlist.txt"            # hostnames, one per line
-$CSRFolder = "C:\install\CSR\202310_CSR"      # where the .csr files are saved
-$INFFolder = "C:\temp"                        # where the .inf files are saved
+if (-not (Test-Path $ListPath)) {
+    Write-Host "[ERROR] Hostname list not found: $ListPath" -ForegroundColor Red
+    exit 1
+}
 
 # Create the output folders if they don't exist
 foreach ($Folder in @($CSRFolder, $INFFolder)) {
     if (-not (Test-Path $Folder)) { New-Item -Path $Folder -ItemType Directory -Force | Out-Null }
 }
 
-$CSRlist = Get-Content $ListPath
+$Signature = '$Windows NT$'
+$Failed = @()
+$CertNames = @(Get-Content $ListPath | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
 
-foreach ($CSR in $CSRlist) {
-    Write-Host "Creating CertificateRequest (CSR) for $CSR `r "
+foreach ($CertName in $CertNames) {
+    Write-Host "Creating CSR for $CertName ($Company)"
 
-    Invoke-Command -ScriptBlock {
-        $CertName = $CSR
-        $CSRPath = "$CSRFolder\$($CertName).csr"
-        $INFPath = "$INFFolder\$($CertName).inf"
-        $Signature = '$Windows NT$'
+    $FileName = $CertName.Replace('*', 'wildcard')
+    $CSRPath = Join-Path $CSRFolder "$FileName.csr"
+    $INFPath = Join-Path $INFFolder "$FileName.inf"
 
-        $AlternativeNames = "$CSR"  # Add your desired Alternative Names here
-
-        $INF = @"
+    $INF = @"
 [Version]
 Signature="$Signature"
 
 [NewRequest]
-Subject = "CN=$CertName, OU=DICT, O=Distributie Energie Electrica Romania, L=Cluj-Napoca, S=Cluj, C=RO"
+Subject = "CN=$CertName, $($Subjects[$Company])"
 KeySpec = 1
 KeyLength = 2048
 Exportable = TRUE
@@ -99,65 +80,22 @@ OID=1.3.6.1.5.5.7.3.1
 
 [Extensions]
 2.5.29.17 = "{text}"
-_continue_ = "DNS=$($AlternativeNames -join ', DNS=')"
+_continue_ = "DNS=$CertName"
 "@
 
-        Write-Host "Certificate Request is being generated `r "
-        $INF | Out-File -FilePath $INFPath -Force
-        # -q = no popups, -f = overwrite an existing .csr
-        certreq -new -q -f $INFPath $CSRPath
+    $INF | Out-File -FilePath $INFPath -Force
+    # -q = no popups, -f = overwrite an existing .csr
+    $Output = & certreq.exe -new -q -f $INFPath $CSRPath
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host "  -> $CSRPath" -ForegroundColor Green
+    } else {
+        Write-Host "  -> failed: $($Output -join ' ')" -ForegroundColor Red
+        $Failed += $CertName
     }
-
-    Write-Output "Certificate Request has been generated"
 }
 
-
-#DEO CERT CREATE
-
-$CSRlist = Get-Content C:\temp\csrlist.txt
-
-foreach ($CSR in $CSRlist) {
-    Write-Host "Creating CertificateRequest (CSR) for $CertName `r "
-
-    Invoke-Command -ScriptBlock {
-        $CertName = $CSR
-        $CSRPath = "c:\temp\$($CertName).csr"
-        $INFPath = "c:\temp\$($CertName).inf"
-        $Signature = '$Windows NT$'
-
-        $AlternativeNames = "$CSR"  # Add your desired Alternative Names here
-
-        $INF = @"
-[Version]
-Signature="$Signature"
-
-[NewRequest]
-Subject = "CN=$CertName, OU=IT, O=Distributie Energie Oltenia S.A., L=Craiova, S=Craiova, C=RO"
-KeySpec = 1
-KeyLength = 2048
-Exportable = TRUE
-MachineKeySet = TRUE
-SMIME = False
-PrivateKeyArchive = FALSE
-UserProtected = FALSE
-UseExistingKeySet = FALSE
-ProviderName = "Microsoft RSA SChannel Cryptographic Provider"
-ProviderType = 12
-RequestType = PKCS10
-KeyUsage = 0xa0
-
-[EnhancedKeyUsageExtension]
-OID=1.3.6.1.5.5.7.3.1
-
-[Extensions]
-2.5.29.17 = "{text}"
-_continue_ = "DNS=$($AlternativeNames -join ', DNS=')"
-"@
-
-        Write-Host "Certificate Request is being generated `r "
-        $INF | Out-File -FilePath $INFPath -Force
-        certreq -new $INFPath $CSRPath
-    }
-
-    Write-Output "Certificate Request has been generated"
+Write-Host "Done. $($CertNames.Count - $Failed.Count) of $($CertNames.Count) CSRs created in $CSRFolder"
+if ($Failed.Count -gt 0) {
+    Write-Host "Failed: $($Failed -join ', ')" -ForegroundColor Red
+    exit 1
 }

@@ -1,4 +1,4 @@
-New-NetFirewallRule -DisplayName "IPS IIS URLs" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 443 -Group "IPS GmbH"
+﻿New-NetFirewallRule -DisplayName "IPS IIS URLs" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 443 -Group "IPS GmbH"
 
 New-NetFirewallRule -DisplayName "IPS®EAM Web API" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 7762 -Group "IPS GmbH"
 

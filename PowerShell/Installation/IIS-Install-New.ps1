@@ -1,4 +1,10 @@
-Import-Module ServerManager
+# Installs IIS and the needed features on Windows Server. Run as Administrator.
+if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
+    Write-Host "[ERROR] Please run this script as an Administrator." -ForegroundColor Red
+    exit 1
+}
+
+Import-Module ServerManager -ErrorAction Stop
 
 # Ensure log folder exists
 $logFolder = "C:\Temp"
@@ -45,29 +51,48 @@ $skippedList = @()
 $removedList = @()
 $failedList = @()
 
-# Check IIS installation
-$feature = Get-WindowsFeature -Name Web-Server
+$restartNeeded = $false
 
-if ($feature.Installed) {
-    Write-Host "IIS is already installed. Checking for missing components..." -ForegroundColor Yellow
-} else {
-    Write-Host "IIS is not installed. Installing now..." -ForegroundColor Yellow
+# Returns the feature and everything below it that is not installed yet,
+# leaving out the features we don't want
+function Get-MissingFeatures([string]$name) {
+    if ($name -in $featuresToRemove) { return }
+    $feature = Get-WindowsFeature -Name $name
+    if (-not $feature) { return }
+    if (-not $feature.Installed) { $feature.Name }
+    # Web-Server itself also contains FTP etc. Its needed parts are listed separately above.
+    if ($name -ne "Web-Server") {
+        foreach ($sub in $feature.SubFeatures) { Get-MissingFeatures $sub }
+    }
 }
 
 # Install missing required features
+if ((Get-WindowsFeature -Name Web-Server).Installed) {
+    Write-Host "IIS is already installed. Checking for missing components..." -ForegroundColor Yellow
+} else {
+    Write-Host "IIS is not installed. Installing now..." -ForegroundColor Yellow
+    try {
+        $result = Install-WindowsFeature -Name Web-Server -IncludeAllSubFeature -ErrorAction Stop
+        if ("$($result.RestartNeeded)" -eq 'Yes') { $restartNeeded = $true }
+        $installedList += "Web-Server"
+    } catch {
+        Write-Host "Error installing Web-Server: $_" -ForegroundColor Red
+    }
+}
+
 foreach ($featureName in $requiredFeatures) {
-    $feature = Get-WindowsFeature -Name $featureName
-    if (-not $feature.Installed) {
-        Write-Host "Installing feature: $featureName" -ForegroundColor Yellow
-        try {
-            Add-WindowsFeature -Name $featureName -IncludeAllSubFeature -ErrorAction Stop | Out-Null
-            $installedList += $featureName
-        } catch {
-            Write-Host ("Error installing feature ${featureName}: $_") -ForegroundColor Red
-            $failedList += $featureName
-        }
-    } else {
+    $missing = @(Get-MissingFeatures $featureName)
+    if ($missing.Count -eq 0) {
         $skippedList += $featureName
+        continue
+    }
+    Write-Host "Installing: $($missing -join ', ')" -ForegroundColor Yellow
+    try {
+        $result = Install-WindowsFeature -Name $missing -ErrorAction Stop
+        if ("$($result.RestartNeeded)" -eq 'Yes') { $restartNeeded = $true }
+        $installedList += $missing
+    } catch {
+        Write-Host "Error installing ${featureName}: $_" -ForegroundColor Red
     }
 }
 
@@ -86,12 +111,13 @@ foreach ($removeFeature in $featuresToRemove) {
     }
 }
 
-# Verify final IIS installation
-if ((Get-WindowsFeature -Name Web-Server).Installed) {
+# Verify everything, not only Web-Server
+$stillMissing = @($requiredFeatures | ForEach-Object { Get-MissingFeatures $_ } | Select-Object -Unique)
+$failedList = @(@($failedList) + $stillMissing | Select-Object -Unique)
+if ($stillMissing.Count -eq 0) {
     Write-Host "IIS and all required components are installed and verified." -ForegroundColor Green
 } else {
-    Write-Host "IIS installation failed or incomplete." -ForegroundColor Red
-    $failedList += "Web-Server"
+    Write-Host "Still missing: $($stillMissing -join ', ')" -ForegroundColor Red
 }
 
 # Print summary
@@ -108,6 +134,9 @@ if ($failedList.Count -gt 0) {
 }
 
 Write-Host "`nLog saved to: $logFile" -ForegroundColor Cyan
+if ($restartNeeded) { Write-Host "A restart is needed to finish the installation." -ForegroundColor Yellow }
 
 # Stop logging
 Stop-Transcript | Out-Null
+
+if ($failedList.Count -gt 0) { exit 1 }

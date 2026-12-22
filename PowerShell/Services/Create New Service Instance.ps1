@@ -1,4 +1,4 @@
-sc.exe create "IpsEnergyODataWebApi193Service#DEV" displayname= "IPS®EAM Web API#DEV" type= own start= delayed-auto binpath= "c:\Program Files\IPS GmbH\IPS-ENERGY OData Web API 1.93\IpsEnergy.Services.ODataWebApi.exe serviceInstanceName=DEV"
+﻿sc.exe create "IpsEnergyODataWebApi193Service#DEV" displayname= "IPS®EAM Web API#DEV" type= own start= delayed-auto binpath= "c:\Program Files\IPS GmbH\IPS-ENERGY OData Web API 1.93\IpsEnergy.Services.ODataWebApi.exe serviceInstanceName=DEV"
 sc.exe description IpsEnergyODataWebApi193Service#DEV "TCAMC-IPSDB-D01\INST01\IpsEnergy193_DEV"
 
 sc.exe create "IpsLAMWebApiService#DEV" displayname= "IPS®LAM Web API Service#DEV" type= own start= delayed-auto binpath= "C:\Program Files\IPS GmbH\IPS-LAM\IpsLAM.WebApi.exe -C DEV"
