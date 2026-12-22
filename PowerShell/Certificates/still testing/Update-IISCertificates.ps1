@@ -39,12 +39,14 @@ function Write-Log {
     Add-Content -Path $logFile -Value $entry
 }
 
-# Returns the http.sys endpoint key for a binding.
-# SNI bindings have their own entry (IP:port:host); non-SNI share one per IP:port.
+# Returns the http.sys endpoint of a binding, written the way netsh shows it:
+# SNI bindings are "hostname:port"; non-SNI ones share one entry per "IP:port".
 function Get-EndpointKey($binding) {
-    $parts = $binding.bindingInformation -split ':'
-    if (([int]$binding.sslFlags -band 1) -eq 1) { return $binding.bindingInformation }
-    return "$($parts[0]):$($parts[1])"
+    if ("$($binding.bindingInformation)" -notmatch '^(.*):(\d+):(.*)$') { return }
+    $ip = $matches[1]; $port = $matches[2]; $hostHeader = $matches[3]
+    if (([int]$binding.sslFlags -band 1) -eq 1) { return "${hostHeader}:$port" }
+    if ($ip -eq '*' -or $ip -eq '') { $ip = '0.0.0.0' }
+    return "${ip}:$port"
 }
 
 # Reads http.sys SSL entries (netsh) so we can spot certs bound outside IIS
