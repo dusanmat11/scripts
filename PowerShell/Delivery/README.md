@@ -6,8 +6,27 @@ the delivery folder or anything that is installed.
 
 ## Where to run it
 
-On any Windows machine that has the unzipped delivery folder: your PC or the server.
+On any Windows machine that has the delivery folder: your PC or the server.
 Do not point it at `wwwroot` or `ProgramData`. You copy the finished files there yourself (step 5).
+
+## Before you start: unzip the delivery
+
+The config script reads only normal folders, not archives. `Expand-Delivery.ps1` unzips every
+`.zip` and `.7z` in the delivery, also archives inside archives:
+
+```powershell
+.\Expand-Delivery.ps1 -DeliveryPath "C:\Temp\Delivery" -Preview
+.\Expand-Delivery.ps1 -DeliveryPath "C:\Temp\Delivery"
+```
+
+- `build.zip` becomes the folder `build` next to it. The archives are kept.
+- If that folder already exists with files in it, the archive is skipped. Nothing is overwritten.
+- `.7z` files (Publisher) may need 7-Zip installed, especially on older servers.
+- Unzip by hand: `.rar` files and archives with a password.
+- MobApp's zip must be called `build.zip`, otherwise the config script does not find its config.
+- Progress bars show the whole delivery and the current archive. Without 7-Zip there is no bar for
+  the files inside a `.7z`.
+- Use a short folder such as `C:\Temp\Delivery`, because Windows limits the length of paths.
 
 ## Before you start: WebApi configs
 
